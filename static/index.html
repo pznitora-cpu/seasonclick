@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111525"><title>SEASONS — Interactive Experience</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap');
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:20px;color:#f8f8fc;font-family:Prompt,sans-serif;background:radial-gradient(ellipse at 12% 5%,#493563 0,transparent 34%),radial-gradient(ellipse at 90% 90%,#174b54 0,transparent 34%),#111525}
+main{max-width:1000px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 32px;gap:12px}.logo{font:800 12px 'DM Sans';letter-spacing:.23em;color:#d4d0e9}.status{display:flex;gap:8px;align-items:center;border:1px solid #ffffff20;border-radius:99px;padding:9px 12px;color:#c1c4d2;font-size:10px;background:#ffffff08}.dot{width:8px;height:8px;border-radius:50%;background:#f2b65d}.dot.ok{background:#62e6a8;box-shadow:0 0 10px #62e6a8}.kicker{font:700 11px 'DM Sans';letter-spacing:.25em;color:#c6a9f0}.hero h1{font:800 clamp(44px,8vw,76px)/.94 'DM Sans';letter-spacing:-.065em;margin:12px 0}.hero p{color:#aab1c4;font-size:13px;margin:15px 0 25px}.seasons{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.season{position:relative;overflow:hidden;text-align:left;border:1px solid #ffffff28;border-radius:22px;padding:19px;min-height:165px;color:white;cursor:pointer;transition:.2s}.season:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #ffffff38;border-radius:50%;right:-42px;bottom:-105px;box-shadow:0 0 0 22px #ffffff0c,0 0 0 45px #ffffff08}.season:disabled{opacity:.6;cursor:wait}.season.active{outline:2px solid white;outline-offset:2px}.spring{background:linear-gradient(135deg,#d979a9,#7056aa)}.summer{background:linear-gradient(135deg,#f5a13e,#d95c43)}.autumn{background:linear-gradient(135deg,#b96e3d,#713c37)}.winter{background:linear-gradient(135deg,#5b9fbe,#495b9b)}.no{font:700 10px 'DM Sans';letter-spacing:.2em;opacity:.8}.symbol{position:absolute;right:19px;top:14px;font-size:34px}.season h2{font:800 32px 'DM Sans';letter-spacing:-.05em;margin:25px 0 3px}.season p{font-size:11px;margin:0;opacity:.88}.lower{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:13px}.panel{background:#1a2032dc;border:1px solid #ffffff18;border-radius:19px;padding:17px}.panel h3{font:700 11px 'DM Sans';letter-spacing:.15em;color:#dce0ed;margin:0 0 12px}.all{width:100%;border:0;border-radius:13px;padding:14px;background:linear-gradient(100deg,#7966c5,#398f9c);color:white;font:700 14px Prompt;cursor:pointer}.all.active{outline:2px solid white;outline-offset:2px}.selected{font:700 21px 'DM Sans'}.sub{color:#9da6bb;font-size:11px;margin-top:5px}.tiny{color:#9da6bb;font-size:10px;line-height:1.6;margin:9px 0 0}.people{font:700 17px 'DM Sans';margin-top:4px}.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:#fff;color:#171a28;padding:11px 16px;border-radius:99px;font-size:12px;transition:.2s;pointer-events:none;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}footer{text-align:center;color:#788199;font:10px 'DM Sans';letter-spacing:.16em;margin:24px 0 5px}
+@media(max-width:590px){body{padding:15px}.top{margin-bottom:27px}.season{min-height:145px;padding:15px;border-radius:18px}.season h2{font-size:27px;margin-top:24px}.symbol{font-size:27px;right:14px}.lower{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<div class="top"><div class="logo">S / E / A / S / O / N / S</div><div class="status"><i class="dot" id="dot"></i><span id="conn">CONNECTING...</span></div></div>
+<section class="hero"><div class="kicker">INTERACTIVE VISUAL EXPERIENCE</div><h1>Feel the<br>Seasons.</h1><p>เลือกฤดูกาล แล้วเปลี่ยนบรรยากาศ Visual บนจอหลักไปพร้อมกัน</p></section>
+<section class="seasons">
+<button class="season spring" data-season="Spring"><span class="no">01 / SEASON</span><span class="symbol">✿</span><h2>Spring</h2><p>Bloom & Grow · ฤดูใบไม้ผลิ</p></button>
+<button class="season summer" data-season="Summer"><span class="no">02 / SEASON</span><span class="symbol">☼</span><h2>Summer</h2><p>Sun & Energy · ฤดูร้อน</p></button>
+<button class="season autumn" data-season="Autumn"><span class="no">03 / SEASON</span><span class="symbol">✺</span><h2>Autumn</h2><p>Warm & Drift · ฤดูใบไม้ร่วง</p></button>
+<button class="season winter" data-season="Winter"><span class="no">04 / SEASON</span><span class="symbol">❄</span><h2>Winter</h2><p>Calm & Freeze · ฤดูหนาว</p></button>
+</section>
+<section class="lower">
+<div class="panel"><h3>SCENE CONTROL</h3><button class="all" id="all">✦ &nbsp; ALL SEASONS</button><p class="tiny">ทุกคนที่เปิดเว็บไซต์สามารถกดควบคุมจอ Visual กลางได้ คำสั่งล่าสุดจะเป็นคำสั่งที่แสดงผล</p></div>
+<div class="panel"><h3>LIVE EXPERIENCE</h3><div class="selected" id="selected">Ready to play</div><div class="sub" id="sub">รอเลือกฤดูกาล</div><div class="people" id="players">—</div><div class="tiny">ผู้เล่นออนไลน์</div></div>
+</section>
+<footer>ONE SHARED SCREEN · MULTI-PLAYER · ANYWHERE QR</footer></main><div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);let ws=null,retryTimer=null,selected='';
+const protocol=location.protocol==='https:'?'wss':'ws';
+const socketUrl=`${protocol}://${location.host}/ws/player`;
+function toast(t){$('#toast').textContent=t;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),2100)}
+function reflect(name){selected=name;document.querySelectorAll('.season').forEach(b=>b.classList.toggle('active',b.dataset.season===name));$('#all').classList.toggle('active',name==='ALL');$('#selected').textContent=name==='ALL'?'ALL SEASONS':name;$('#sub').textContent='กำลังแสดงบนจอหลัก';}
+function connect(){clearTimeout(retryTimer);ws=new WebSocket(socketUrl);ws.onopen=()=>{$('#dot').classList.add('ok');$('#conn').textContent='CONNECTED'};ws.onclose=()=>{$('#dot').classList.remove('ok');$('#conn').textContent='RECONNECTING';retryTimer=setTimeout(connect,1800)};ws.onerror=()=>ws.close();ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.type==='state'&&m.season){reflect(m.season)}if(m.type==='players')$('#players').textContent=m.count};}
+function choose(name){if(!ws||ws.readyState!==WebSocket.OPEN){toast('กำลังเชื่อมต่อ กรุณาลองอีกครั้ง');return}ws.send(JSON.stringify({type:'select',season:name}));}
+document.querySelectorAll('.season').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.season)));
+$('#all').addEventListener('click',()=>choose('ALL'));
+connect();
+</script></body></html>
